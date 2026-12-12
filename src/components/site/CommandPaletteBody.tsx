@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { withBase } from "@/lib/site";
 
 type Item = { label: string; href: string; group: string; keywords?: string };
 
@@ -48,7 +49,7 @@ export function CommandPaletteBody({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     if (catalogCache) return;
     let cancelled = false;
-    fetch("/api/search-index")
+    fetch(withBase("/api/search-index"))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`))))
       .then((items: Item[]) => {
         // Cache only a real catalog — a failed or empty response must not

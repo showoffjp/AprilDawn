@@ -3,6 +3,17 @@
  * AprilDawn — the everything store for memories.
  */
 
+/**
+ * Path prefix the app is served under (next.config.ts `basePath`). Next adds
+ * it to <Link>, router navigation and redirect(); plain fetch() calls and
+ * <a href> links go through withBase().
+ */
+export const BASE_PATH = "/work/april-dawn";
+
+/** Prefix a root-relative path with the base path: withBase("/api/contact"). */
+export const withBase = (path: string) =>
+  path.startsWith("/") && !path.startsWith(BASE_PATH + "/") ? `${BASE_PATH}${path}` : path;
+
 export const site = {
   name: "AprilDawn",
   tagline: "The everything store for memories.",
@@ -15,9 +26,10 @@ export const site = {
    * JSON-LD url/@id. It must be a host that actually serves this site:
    * aprildawn.com is not pointed at this deployment, so every sitemap entry
    * and structured-data URL built from it led crawlers to a 404. Change this
-   * the moment a custom domain is attached in Vercel.
+   * the moment a custom domain is attached in Vercel. The site is served at
+   * pharrgo.com/work/april-dawn (pharrgo.com proxies that path here).
    */
-  url: "https://april-dawn.vercel.app",
+  url: "https://pharrgo.com/work/april-dawn",
   email: "hello@aprildawn.com",
   supportEmail: "care@aprildawn.com",
   phone: "1-800-REVERIE",

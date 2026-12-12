@@ -10,6 +10,7 @@ import { FreeShipProgress } from "@/components/cart/FreeShipProgress";
 import { SocialProofCard } from "@/components/social/SocialProof";
 import { type CartItem, shippingFor } from "@/lib/cart";
 import { usd } from "@/lib/utils";
+import { withBase } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "done" | "error";
 
@@ -36,7 +37,7 @@ export default function CheckoutPage() {
     setStatus("submitting");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
-      const res = await fetch("/api/checkout", {
+      const res = await fetch(withBase("/api/checkout"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // The server whitelists fields and never uses the preview thumbs —

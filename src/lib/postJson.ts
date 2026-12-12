@@ -4,6 +4,8 @@
  * validation rejections so the UI never silently "succeeds".
  */
 
+import { withBase } from "@/lib/site";
+
 export type PostResult<T> =
   | { ok: true; data: T }
   | { ok: false; error: string };
@@ -18,7 +20,7 @@ export async function postJson<T = Record<string, unknown>>(
 ): Promise<PostResult<T>> {
   let res: Response;
   try {
-    res = await fetch(url, {
+    res = await fetch(withBase(url), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
