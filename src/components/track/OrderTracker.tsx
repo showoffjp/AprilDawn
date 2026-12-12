@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ORDER_STAGES, lookupOrder, type OrderStatus } from "@/lib/orderStatus";
+import { withBase } from "@/lib/site";
 
 /** Look up a demo order by its AD-XXXX id and show a fulfilment timeline. */
 export function OrderTracker({ initialOrder = "" }: { initialOrder?: string }) {
@@ -127,7 +128,7 @@ export function OrderTracker({ initialOrder = "" }: { initialOrder?: string }) {
             <p className="mx-auto mt-1 max-w-sm text-sm text-ink-soft">
               Double-check the number from your confirmation email — it looks
               like <span className="font-mono">AD-1A2B3C</span>. Still stuck?{" "}
-              <a href="/contact" className="font-medium text-dawn-600 hover:underline">
+              <a href={withBase("/contact")} className="font-medium text-dawn-600 hover:underline">
                 Contact us
               </a>
               .

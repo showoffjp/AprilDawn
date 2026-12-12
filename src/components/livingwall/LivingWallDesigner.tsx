@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { Button } from "@/components/ui/Button";
 import { usd, cn } from "@/lib/utils";
+import { withBase } from "@/lib/site";
 
 type Photo = { id: string; src: string; name: string };
 type Cell = { r: number; c: number };
@@ -338,7 +339,7 @@ export function LivingWallDesigner() {
 
         <p className="mt-4 text-center text-xs text-ink-soft">
           Don&apos;t want to design it yourself?{" "}
-          <a href="/contact" className="font-semibold text-dawn-600">
+          <a href={withBase("/contact")} className="font-semibold text-dawn-600">
             Have a specialist build it for you →
           </a>
         </p>
